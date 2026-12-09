@@ -1,0 +1,93 @@
+{
+  "pricing": {
+    "model_label": "claude-sonnet-5-5",
+    "input_usd_per_mtok": 2.0,
+    "output_usd_per_mtok": 10.0
+  },
+  "iteration_multiplier": 2.5,
+  "line_items": [
+    {
+      "task_id": "T1",
+      "task_goal": "Diagnose the cause of the error: compare lib/convert.js between the 7.2.0 and 7.3.0 tags of @shelf/aws-lambda-libreoffice, find the code at line 46 that builds the 'Cannot generate PDF preview for ..docx file' message, and record how the file name and extension are derived in each version. Check the issue tracker for the same report.",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
+    },
+    {
+      "task_id": "T3",
+      "task_goal": "Pin @shelf/aws-lambda-libreoffice to the exact version 7.3.0, install it, and confirm that the project stays an ES module Lambda. This is done before any reproduction so that every later run uses 7.3.0.",
+      "complexity": "s",
+      "input_tokens": 10000,
+      "output_tokens": 5000,
+      "usd": 0.06999999,
+      "credits": 6.9999995
+    },
+    {
+      "task_id": "T2",
+      "task_goal": "Reproduce the failure on 7.3.0 with a sample .docx, using the current handler unchanged, and confirm the error matches the customer's report. Also run the same sample on 7.2.0 as a control.",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
+    },
+    {
+      "task_id": "T7",
+      "task_goal": "Try the candidate calls on 7.3.0: the full path /tmp/document.docx for canBeConvertedToPDF and convertTo, plus any other pattern the diagnosis (T1) or the issue tracker identified. Record which one works.",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
+    },
+    {
+      "task_id": "T4",
+      "task_goal": "Change only the file-name or path argument that handler.mjs passes to canBeConvertedToPDF and convertTo, using the form confirmed in T7 (expected: the full path /tmp/document.docx). Leave steps 1 to 4, 7 and 8 as they are.",
+      "complexity": "s",
+      "input_tokens": 10000,
+      "output_tokens": 5000,
+      "usd": 0.06999999,
+      "credits": 6.9999995
+    },
+    {
+      "task_id": "T5",
+      "task_goal": "Confirm that the unchanged handler steps still behave as described and that the PDF upload keeps the original metadata. Make no code change unless a step is found broken, except for these three small safeguards on the converted output: assert that /tmp/document.pdf exists before the upload, make sure /tmp/document.docx and /tmp/document.pdf are removed even when a step fails (so stale files cannot survive into a warm invocation), and check the Content-Type of the uploaded PDF.",
+      "complexity": "s",
+      "input_tokens": 10000,
+      "output_tokens": 5000,
+      "usd": 0.06999999,
+      "credits": 6.9999995
+    },
+    {
+      "task_id": "T6",
+      "task_goal": "Verify the happy path end to end on 7.3.0 by running the handler against a sample .docx with custom S3 metadata.",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
+    },
+    {
+      "task_id": "T8",
+      "task_goal": "Verify the failure paths of the fixed handler on 7.3.0: unsupported file type, missing input and conversion error.",
+      "complexity": "m",
+      "input_tokens": 30000,
+      "output_tokens": 15000,
+      "usd": 0.21,
+      "credits": 21.0
+    }
+  ],
+  "total_input_tokens": 180000,
+  "total_output_tokens": 90000,
+  "total_usd_low": 0.88199997,
+  "total_usd_mid": 1.26,
+  "total_usd_high": 2.016,
+  "total_credits_low": 88.2,
+  "total_credits_mid": 126.0,
+  "total_credits_high": 201.6,
+  "notes": [
+    "Estimate covers downstream coding-agent token usage only. Excludes Rigsplan planning calls, human review, infrastructure, and third-party API costs. Iteration multiplier 2.5x reflects typical edit/test/repair rounds; the low band assumes a clean first pass, the high band assumes heavy debugging."
+  ]
+}

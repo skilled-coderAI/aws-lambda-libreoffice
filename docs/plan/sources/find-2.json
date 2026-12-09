@@ -1,0 +1,10 @@
+{
+  "id": "find-2",
+  "source": {
+    "kind": "web",
+    "url": "https://github.com/shelfio/aws-lambda-libreoffice/releases"
+  },
+  "title": "aws-lambda-libreoffice releases and changelog (7.2.0 to 7.3.0)",
+  "snippet": "The release notes and the diff between the 7.2.0 and 7.3.0 tags show what changed in convert.js. They will show whether the file name or path handling changed, for example splitting the name from its extension or changing the working directory. That change would explain the '..docx' in the message and whether passing 'document.docx' instead of '/tmp/document.docx' now breaks.",
+  "retrieved_at": "2026-12-09T05:43:00.391693756Z"
+}

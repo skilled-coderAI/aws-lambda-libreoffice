@@ -1,0 +1,10 @@
+{
+  "id": "find-1",
+  "source": {
+    "kind": "web",
+    "url": "https://github.com/shelfio/aws-lambda-libreoffice"
+  },
+  "title": "shelfio/aws-lambda-libreoffice (GitHub repository and README)",
+  "snippet": "Source and README of the package that throws the error. Its compiled lib/convert.js comes from the TypeScript source, so the code that builds the 'Cannot generate PDF preview for ..docx file' message can be read here. The README usage examples show how convertTo and canBeConvertedToPDF expect the file name, and so show whether a bare name or a /tmp path is the intended input. Not yet read: the exact cause of the double dot is unconfirmed.",
+  "retrieved_at": "2026-12-09T05:43:00.391686663Z"
+}

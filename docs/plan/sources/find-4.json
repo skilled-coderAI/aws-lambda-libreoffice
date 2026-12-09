@@ -1,0 +1,10 @@
+{
+  "id": "find-4",
+  "source": {
+    "kind": "web",
+    "url": "https://github.com/shelfio/aws-lambda-libreoffice/issues"
+  },
+  "title": "aws-lambda-libreoffice issue tracker",
+  "snippet": "Search here for other reports of the same error after upgrading to 7.3.0. A known report would confirm the cause and a recommended call pattern, such as using a full /tmp path, before the customer changes the handler.",
+  "retrieved_at": "2026-12-09T05:43:00.391700014Z"
+}

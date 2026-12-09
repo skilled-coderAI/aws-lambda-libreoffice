@@ -1,0 +1,10 @@
+{
+  "id": "find-5",
+  "source": {
+    "kind": "web",
+    "url": "https://help.libreoffice.org/latest/en-US/text/shared/guide/start_parameters.html"
+  },
+  "title": "LibreOffice command-line parameters (headless convert-to)",
+  "snippet": "Documents the --headless, --convert-to and --outdir options that the wrapper relies on. It explains where the output PDF is written and why a wrongly built input name or output name makes conversion fail. This matters for ensuring the PDF lands at /tmp/document.pdf.",
+  "retrieved_at": "2026-12-09T05:43:00.39170342Z"
+}

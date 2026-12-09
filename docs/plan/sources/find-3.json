@@ -1,0 +1,10 @@
+{
+  "id": "find-3",
+  "source": {
+    "kind": "web",
+    "url": "https://www.npmjs.com/package/@shelf/aws-lambda-libreoffice"
+  },
+  "title": "@shelf/aws-lambda-libreoffice on npm",
+  "snippet": "Lists the published versions, including 7.2.0 and 7.3.0, and the documented API. It confirms the version to pin or roll back to as a fallback, and lets the fix be checked against the exact published package contents.",
+  "retrieved_at": "2026-12-09T05:43:00.391696496Z"
+}

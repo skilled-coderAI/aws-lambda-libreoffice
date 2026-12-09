@@ -1,0 +1,61 @@
+{
+  "threshold": 0.8,
+  "sections": [
+    {
+      "section": "problem",
+      "score": 0.85,
+      "citation_ids": [],
+      "notes": "Requirements R1 to R17 cover the request well, and the assumptions are honest that the handler and library source were not provided. Minor gaps: the assumptions list contains an estimator note about splitting T5 and T8 that does not belong in the problem section. The statement 'customer stated nothing as out of scope' is awkward, so rewrite it as a plain assumption. Step 7 (upload) is covered by R6 and R7, and step 1 by R8."
+    },
+    {
+      "section": "architecture",
+      "score": 0.8,
+      "citation_ids": [
+        "find-1",
+        "find-2",
+        "find-3",
+        "find-4",
+        "find-5"
+      ],
+      "notes": "Components map to handler steps 1 to 8 and the diagnosis is correctly framed as a hypothesis. Two weaknesses. First, regression_diagnosis is listed as a component although the text says it is not a runtime component, so mark it clearly as a non-runtime activity. Second, the sources are only pointers: their snippets say 'not yet read', so nothing in the architecture is backed by evidence yet. The fix (full path /tmp/document.docx) is explicitly conditional on the diff, which is fair, but the plan should state that the choice stays open until T1 is done."
+    },
+    {
+      "section": "data_model",
+      "score": 0.78,
+      "citation_ids": [],
+      "notes": "The entities fit the request, but the section is thin. TmpFile.input_path is typed as the full path /tmp/document.docx while the note says the handler passes 'document.docx'. Split this into two fields, handler argument and full path on disk, or state that the full path is only an assumption pending diagnosis. S3Object.body is typed as stream, which is fine, but a single entity mixes the input and output roles. Add a field or note saying which role each use of the object plays, so the metadata carry-over (R7) can be checked."
+    },
+    {
+      "section": "stack",
+      "score": 0.8,
+      "citation_ids": [
+        "find-1",
+        "find-2",
+        "find-3",
+        "find-4",
+        "find-5"
+      ],
+      "notes": "The stack matches the customer's constraints (Lambda, ES module, @shelf package 7.3.0, S3), and nothing is invented. Weakness: all five citations are unread pointers and the rationale relies on them to decide the fix. Add the Node.js runtime version and CPU architecture to check against the 7.3.0 requirements, since risk-5 raises this. Name the AWS SDK major version only after it is read from the existing package.json, not guessed."
+    },
+    {
+      "section": "tasks",
+      "score": 0.72,
+      "citation_ids": [
+        "find-1",
+        "find-2",
+        "find-4"
+      ],
+      "notes": "The task chain T1, T3, T2, T7 is sound, with acceptance criteria that can be checked and a recorded fallback. Gaps: the estimator flagged T5 and T8 as oversized and the plan has not applied the splits yet. Split T5 into (a) regression check of unchanged steps and metadata, (b) PDF existence assert plus Content-Type check, (c) cleanup in all outcomes. Split T8 into one task per failure path (unsupported file type, missing input, conversion error). T3 depends on T1 but pinning 7.3.0 does not need the diagnosis, so check this dependency and the ordering. Confirm that every requirement R1 to R17 maps to at least one task, especially R8 to R12 and R14."
+    },
+    {
+      "section": "risks",
+      "score": 0.85,
+      "citation_ids": [
+        "find-1",
+        "find-2",
+        "find-4"
+      ],
+      "notes": "The risks are specific and tied to the request. They cover the unconfirmed hypothesis, the path-form mismatch, metadata loss, stale /tmp files and other upgrade incompatibilities, and each has a concrete mitigation. Minor gaps: risk-3 asks for Content-Type application/pdf, which may conflict with R17 (keep existing behaviour), so state this as a choice for the customer to confirm. The risks section does not say what happens if neither the full path nor any other call form works on 7.3.0, beyond the rollback fallback in T7."
+    }
+  ]
+}
