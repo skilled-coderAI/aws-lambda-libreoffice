@@ -1,0 +1,91 @@
+/* The fonts, from Google Fonts (the browser loads them). BUILD sets them, and the colours below, from the design brief. */
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,600;1,400;1,600&display=swap");
+@import "tailwindcss";
+
+/* The theme, as Tailwind tokens: bg-primary, text-muted-foreground, border-border, font-display, animate-marquee, ... */
+@theme {
+  --color-background: #f6f4ef;
+  --color-foreground: #17181c;
+  --color-card: #ffffff;
+  --color-muted: #ebe6da;
+  --color-muted-foreground: #4d4a42;
+  --color-border: #d6cfbd;
+  --color-primary: #0f5c63;
+  --color-primary-foreground: #ffffff;
+  --color-accent: #f2b84b;
+  --color-accent-foreground: #17181c;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --radius-lg: 0.5rem;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, Cambria, "Times New Roman", serif;
+
+  /* Motion: animate-marquee, animate-float, animate-fade-up, animate-pulse-ring, animate-orbit, animate-shimmer, animate-grow. */
+  --animate-marquee: marquee 40s linear infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) infinite;
+  --animate-orbit: orbit 30s linear infinite;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-grow: grow 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-primary) 45%, transparent); }
+    80%, 100% { box-shadow: 0 0 0 14px transparent; }
+  }
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes grow {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
+  }
+}
+
+html,
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* `reveal`: fades a block up as it scrolls into view (browsers without scroll timelines just show it). */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: fade-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
